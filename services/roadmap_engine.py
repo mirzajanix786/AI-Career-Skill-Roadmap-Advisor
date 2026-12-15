@@ -296,7 +296,23 @@ def build_skill_gap_analysis(
             skill_to_cat[item] = cat
 
     overall = profile.overall_proficiency()
-    selected_skills = req_tech[:14] if profile.duration_months == 3 else (req_tech[:20] if profile.duration_months == 6 else req_tech)
+    selected_skills = req_tech[:14] if profile.duration_months <= 4 else (req_tech[:20] if profile.duration_months <= 8 else req_tech)
+
+    # Enrich required skills dynamically for custom domain careers (e.g. Healthcare, Climate, E-commerce)
+    if kb_career.get("is_custom_career"):
+        custom_lower = f"{profile.target_career} {' '.join(profile.career_interests)}".lower()
+        domain_extras: List[str] = []
+        if any(k in custom_lower for k in ("healthcare", "medical", "clinical")):
+            domain_extras = ["Healthcare Data Privacy & Compliance", "Clinical Workflow Integration"]
+        elif any(k in custom_lower for k in ("climate", "environment", "sustainability")):
+            domain_extras = ["Environmental & Time-Series Data Analysis", "Geospatial Data Basics"]
+        elif any(k in custom_lower for k in ("e-commerce", "ecommerce", "business", "consultant")):
+            domain_extras = ["E-Commerce Funnel & Conversion Analytics", "Client Advisory & ROI Presentation"]
+        elif any(k in custom_lower for k in ("full stack", "web")) and "ai" in custom_lower:
+            domain_extras = ["React / Next.js Frontend Integration", "LLM APIs & Prompt Engineering"]
+        for extra in domain_extras:
+            if extra not in selected_skills:
+                selected_skills.append(extra)
 
     gaps: List[Dict[str, str]] = []
     matched_entered_skills = set()
@@ -380,6 +396,7 @@ def analyze_career_fit(
     high_gaps = [g["skill"] for g in gaps if g["gap_level"] == "High"]
 
     # Choose domain-relevant alternatives (avoiding unrelated careers)
+    supporting = kb_career.get("supporting_kb_career", career_title)
     related_map: Dict[str, List[str]] = {
         "AI Engineer": ["Machine Learning Engineer", "Data Scientist", "Full Stack Developer"],
         "Machine Learning Engineer": ["AI Engineer", "Data Scientist", "Software Developer"],
@@ -392,7 +409,7 @@ def analyze_career_fit(
         "Cloud Engineer": ["Software Developer", "Cybersecurity Analyst", "Machine Learning Engineer"],
         "UI/UX Designer": ["Web Developer", "Full Stack Developer", "Data Analyst"],
     }
-    alt_names = [c for c in related_map.get(career_title, kb.list_careers()) if c != career_title][:2]
+    alt_names = [c for c in related_map.get(supporting, kb.list_careers()) if c.lower() != career_title.lower()][:2]
     alternatives = [
         {
             "career": alt,
@@ -402,15 +419,15 @@ def analyze_career_fit(
     ]
 
     # Realistic outcome expectations based on proficiency + hours + duration
-    if overall == "Beginner" and total_hrs <= 350:
+    if overall in ("Beginner", "Not Sure / Need Assessment") and total_hrs <= 350:
         outcome_stage = "Learning Foundation & Internship Readiness"
         realistic_outcomes = (
             f"With {profile.schedule_summary()} starting from a {overall} level, this roadmap builds a strong "
-            "**Learning Foundation** and **Project Proficiency** (foundational programming, core domain implementation, "
+            "**Learning Foundation** and **Project Proficiency** (foundational skills, core domain implementation, "
             "2-3 portfolio projects, and basic deployment). Expect **Internship Readiness** or entry-level preparation "
             "rather than immediate senior/full job-ready mastery without continued practice."
         )
-    elif overall in ("Intermediate", "Advanced") and total_hrs >= 400:
+    elif overall in ("Intermediate", "Advanced", "Expert") and total_hrs >= 400:
         outcome_stage = "Project Proficiency & Entry-Level / Junior Readiness"
         realistic_outcomes = (
             f"Building on your {overall} background with {profile.schedule_summary()}, you can realistically reach "
@@ -424,12 +441,26 @@ def analyze_career_fit(
             "across core topics, preparing you for deeper specialization or internship applications."
         )
 
+    custom_note = ""
+    if kb_career.get("is_custom_career"):
+        custom_note = (
+            f"\n\n**Custom Career Analysis Note:** '{career_title}' is a specialized/custom career title outside the "
+            f"predefined 10-career Knowledge Base. Recommendations below combine verified context from **{supporting}** "
+            "with inferred domain skills for your target role; verify local industry expectations before specializing."
+        )
+
+    goal_note = (
+        f" Additional goals ('{profile.additional_goals.strip()}') are factored into project and preparation steps."
+        if profile.additional_goals.strip()
+        else ""
+    )
+
     why_matches = (
-        f"{career_title} aligns with {name}'s stated goal ('{profile.target_career}'), academic background in "
+        f"{career_title} aligns with {name}'s stated goal ('{profile.target_career}'), background in "
         f"{profile.field_of_study} ({profile.education_level}), and interests in {', '.join(profile.career_interests)}. "
         f"Key transferable foundation comes from {', '.join(profile.current_skills)}, while major gaps to close "
-        f"include {', '.join(high_gaps[:4]) if high_gaps else 'advanced applied system integration'}.\n\n"
-        f"**Realistic Career Outcome Expectation ({outcome_stage}):** {realistic_outcomes}"
+        f"include {', '.join(high_gaps[:4]) if high_gaps else 'advanced applied system integration'}.{goal_note}\n\n"
+        f"**Realistic Career Outcome Expectation ({outcome_stage}):** {realistic_outcomes}{custom_note}"
     )
 
     return {
@@ -611,23 +642,22 @@ def build_month_wise_roadmap(
     with aligned milestones and hour allocations that never exceed total_available_hours().
     Project hours are explicitly included inside monthly study allocations (no double counting).
     """
-    career_title = kb_career["title"]
+    career_key = kb_career.get("supporting_kb_career", kb_career["title"])
     overall = profile.overall_proficiency()
     interests_lower = " ".join(profile.career_interests).lower()
 
-    if career_title == "AI Engineer":
+    if career_key == "AI Engineer":
         base_phases = _ai_engineer_phases(overall, interests_lower)
-    elif career_title == "Data Scientist":
+    elif career_key == "Data Scientist":
         base_phases = _data_scientist_phases()
     else:
         base_phases = _generic_career_phases(kb_career, profile)
 
-    duration = profile.duration_months
+    duration = max(1, profile.duration_months)
     monthly_budget = profile.monthly_hours()
 
     selected_phases: List[Dict[str, Any]] = []
     if duration == 3:
-        # 3-month accelerated track: combine foundational & applied pairs cleanly without duplicates
         pairs = [(0, 1), (2, 3), (4, 5)]
         for i, (a, b) in enumerate(pairs, start=1):
             pa, pb = base_phases[a], base_phases[b]
@@ -643,6 +673,26 @@ def build_month_wise_roadmap(
                     "expected_deliverable": pb["milestone"],
                     "estimated_hours": monthly_budget,
                     "completion_criteria": pb["criteria"],
+                }
+            )
+    elif duration < 6:
+        # Dynamic 1, 2, 4, or 5 month mapping with unique objectives
+        for i in range(1, duration + 1):
+            phase_idx = min(len(base_phases) - 1, int((i - 1) * len(base_phases) / duration))
+            p = base_phases[phase_idx]
+            focus_title = f"{p['focus']} (Accelerated Phase {i})" if i > 1 and base_phases[phase_idx]['focus'] in [s['focus'] for s in selected_phases] else p["focus"]
+            selected_phases.append(
+                {
+                    "month": f"Month {i}",
+                    "focus": focus_title,
+                    "topics": p["topics"],
+                    "learning_activities": p["activities"],
+                    "practical_exercises": p["exercises"],
+                    "mini_project": p["mini_project"],
+                    "milestone": p["milestone"],
+                    "expected_deliverable": p["milestone"],
+                    "estimated_hours": monthly_budget,
+                    "completion_criteria": p["criteria"],
                 }
             )
     elif duration == 6:
@@ -662,33 +712,27 @@ def build_month_wise_roadmap(
                 }
             )
     else:
-        # 12-month deep-dive track: each of the 6 core phases becomes (Foundations) -> (Applied Project & Mastery)
-        for idx, p in enumerate(base_phases):
-            m1 = idx * 2 + 1
-            m2 = idx * 2 + 2
+        # Dynamic 7..36 month track (including 9, 12, 18, 24 months) with guaranteed unique monthly objectives
+        stage_labels = [
+            "Core Concepts & Exercises",
+            "Applied Mini-Project & Revision",
+            "Deep Dive & Domain Case Study",
+            "Testing, Optimization & Portfolio Polish",
+        ]
+        for m in range(1, duration + 1):
+            phase_idx = min(len(base_phases) - 1, int((m - 1) * len(base_phases) / duration))
+            sub_idx = (m - 1) % len(stage_labels)
+            p = base_phases[phase_idx]
+            focus_text = f"{p['focus']} — {stage_labels[sub_idx]} (Stage {m})"
             selected_phases.append(
                 {
-                    "month": f"Month {m1}",
-                    "focus": f"{p['focus']} — Core Concepts & Exercises",
+                    "month": f"Month {m}",
+                    "focus": focus_text,
                     "topics": p["topics"],
                     "learning_activities": p["activities"],
                     "practical_exercises": p["exercises"],
-                    "mini_project": f"Guided Lab: {p['topics'][0]}",
-                    "milestone": f"Master core concepts of {p['focus']} and complete all practice drills.",
-                    "expected_deliverable": f"Completed practice notebook/scripts for {p['topics'][0]}.",
-                    "estimated_hours": monthly_budget,
-                    "completion_criteria": "All practice exercises solved and reviewed.",
-                }
-            )
-            selected_phases.append(
-                {
-                    "month": f"Month {m2}",
-                    "focus": f"{p['focus']} — Applied Mini-Project & Revision",
-                    "topics": p["topics"] + ["Code review, testing & revision"],
-                    "learning_activities": [f"Build and test {p['mini_project']}", "Revise key concepts from previous month"],
-                    "practical_exercises": [f"Refactor and document {p['mini_project']} on GitHub"],
-                    "mini_project": p["mini_project"],
-                    "milestone": p["milestone"],
+                    "mini_project": p["mini_project"] if sub_idx % 2 == 1 else f"Guided Lab: {p['topics'][0]}",
+                    "milestone": p["milestone"] if sub_idx % 2 == 1 else f"Complete core drills for {p['focus']}.",
                     "expected_deliverable": p["milestone"],
                     "estimated_hours": monthly_budget,
                     "completion_criteria": p["criteria"],
@@ -810,10 +854,11 @@ def validate_and_repair_roadmap(
     """
     notes: List[str] = []
 
-    # 1. Career match check
+    # 1. Career match check (preserve custom user target careers)
+    expected_career = profile.target_career.strip() if kb_career.get("is_custom_career") else kb_career["title"]
     if profile.target_career.lower() not in str(roadmap.get("recommended_career", "")).lower():
-        roadmap["recommended_career"] = kb_career["title"]
-        notes.append("Aligned recommended_career with matched Knowledge Base career.")
+        roadmap["recommended_career"] = expected_career
+        notes.append("Aligned recommended_career with student's target career.")
 
     # 2 & 3 & 4. Skill gap check (standardized labels + transferable entered skills)
     gaps = roadmap.get("skill_gap_analysis", [])

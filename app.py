@@ -10,6 +10,7 @@ from knowledge_base import CareerKnowledgeBase
 from models import StudentProfile, validate_result_matches_profile
 from orchestrator import CareerWorkflowResult, MultiAgentOrchestrator
 from ui import (
+    inject_light_premium_styles,
     render_agent_collaboration,
     render_agent_status_cards,
     render_career_recommendations,
@@ -27,6 +28,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+inject_light_premium_styles()
+
 NAV_PAGES = [
     "Student Profile",
     "Student Dashboard",
@@ -37,30 +40,132 @@ NAV_PAGES = [
     "Learning Resources",
 ]
 
+COMPACT_NAV_LABELS: Dict[str, str] = {
+    "Student Profile": "Profile",
+    "Student Dashboard": "Dashboard",
+    "Career Recommendations": "Careers",
+    "Skill Gap Analysis": "Skill Gaps",
+    "Agent Collaboration": "Agents",
+    "Personalized Roadmap": "Roadmap",
+    "Learning Resources": "Resources",
+}
+
 EDUCATION_LEVELS = [
+    "Middle School",
     "High School / Intermediate",
+    "Diploma",
+    "Associate Degree",
     "Undergraduate (BS/BSc)",
     "Graduate (MS/MSc)",
-    "Bootcamp / Self-Taught",
-    "Working Professional",
+    "Postgraduate Diploma",
+    "Doctorate (PhD)",
+    "Professional Certification",
+    "Self-Taught",
+    "Currently Studying",
+    "Other",
 ]
 
-PROFICIENCY_LEVELS = ["Beginner", "Intermediate", "Advanced"]
+PROFICIENCY_LEVELS = [
+    "Beginner",
+    "Intermediate",
+    "Advanced",
+    "Expert",
+    "Not Sure / Need Assessment",
+    "Other",
+]
 
 RESOURCE_PREFERENCES = [
-    "Free resources only",
-    "Mostly free, open to affordable courses",
-    "Paid & free resources",
+    "Free Resources Only",
+    "Mostly Free, Affordable Paid Courses",
+    "Balanced Free and Paid Resources",
+    "Premium Paid Courses",
+    "University-Level Learning",
+    "Employer-Sponsored Learning",
+    "Scholarship-Based Learning",
+    "No Budget Limitation",
+    "Other",
 ]
 
 CAREER_INTEREST_OPTIONS = [
     "Artificial Intelligence & LLMs",
+    "Web & Frontend Development",
+    "Backend Development",
+    "Full Stack Development",
     "Data & Analytics",
     "Software Engineering",
-    "Web & Frontend Development",
-    "Cybersecurity & Networking",
-    "Cloud & DevOps",
-    "UI/UX & Product Design",
+    "Cybersecurity",
+    "Cloud Computing",
+    "DevOps",
+    "Mobile App Development",
+    "UI/UX Design",
+    "Game Development",
+    "Blockchain",
+    "Robotics",
+    "Embedded Systems",
+    "Business & Entrepreneurship",
+    "Digital Marketing",
+    "Finance & Accounting",
+    "Healthcare & Biotechnology",
+    "Research & Academia",
+]
+
+SKILL_SUGGESTIONS = [
+    # Programming
+    "Python", "JavaScript", "TypeScript", "Java", "C++", "PHP", "C#",
+    # Web Development
+    "HTML", "CSS", "React", "Next.js", "Node.js", "Tailwind CSS", "REST APIs",
+    # AI & Data
+    "Artificial Intelligence", "Machine Learning", "Deep Learning", "SQL",
+    "Pandas", "NumPy", "PyTorch", "TensorFlow", "Prompt Engineering", "Statistics",
+    # Design
+    "Figma", "Adobe Photoshop", "Illustrator", "UI/UX Design",
+    # Business
+    "Communication", "Leadership", "Project Management", "Sales", "Marketing", "Business Analysis",
+    # Other
+    "Research", "Writing", "Teaching", "Problem Solving", "Critical Thinking",
+    "Networking Basics", "Linux", "Git", "Excel", "Web Development",
+]
+
+TARGET_CAREER_OPTIONS = [
+    # Technology
+    "AI Engineer",
+    "Machine Learning Engineer",
+    "Data Scientist",
+    "Data Analyst",
+    "Software Engineer",
+    "Full Stack Developer",
+    "Frontend Developer",
+    "Backend Developer",
+    "DevOps Engineer",
+    "Cloud Engineer",
+    "Cybersecurity Analyst",
+    "Mobile App Developer",
+    "Robotics Engineer",
+    "NLP Engineer",
+    "Computer Vision Engineer",
+    "AI Automation Specialist",
+    # Business
+    "Business Analyst",
+    "Product Manager",
+    "Project Manager",
+    "Digital Marketing Specialist",
+    "Financial Analyst",
+    "Business Consultant",
+    "Entrepreneur",
+    # Other industries
+    "Healthcare Professional",
+    "Research Scientist",
+    "Teacher / Educator",
+    "Graphic Designer",
+    "UI/UX Designer",
+    "Architect",
+    "Civil Engineer",
+    "Mechanical Engineer",
+    "Lawyer",
+    "Journalist",
+    "Content Creator",
+    # Custom
+    "Other / Enter Your Own Career",
 ]
 
 EXAMPLE_PROFILES: Dict[str, Dict[str, Any]] = {
@@ -68,39 +173,39 @@ EXAMPLE_PROFILES: Dict[str, Dict[str, Any]] = {
         "student_name": "Ayesha Khan",
         "education_level": "Undergraduate (BS/BSc)",
         "field_of_study": "Computer Science",
-        "current_skills_text": "Python, HTML, Git",
+        "selected_skills": ["Python", "HTML", "Git"],
         "default_proficiency": "Beginner",
         "career_interests": ["Artificial Intelligence & LLMs", "Software Engineering"],
-        "target_career": "AI Engineer",
+        "target_career_choice": "AI Engineer",
         "hours_per_day": 2.5,
-        "duration_months": 6,
-        "resource_preference": "Free resources only",
+        "duration_choice": 6,
+        "resource_preference": "Free Resources Only",
         "additional_goals": "Build 2 strong LLM projects for final year portfolio.",
     },
     "Business Grad -> Data Analyst (3 mo)": {
         "student_name": "Hamza Ali",
         "education_level": "Graduate (MS/MSc)",
         "field_of_study": "Business Administration",
-        "current_skills_text": "Excel, Basic Statistics",
+        "selected_skills": ["Excel", "Statistics"],
         "default_proficiency": "Intermediate",
         "career_interests": ["Data & Analytics"],
-        "target_career": "Data Analyst",
+        "target_career_choice": "Data Analyst",
         "hours_per_day": 2.0,
-        "duration_months": 3,
-        "resource_preference": "Free resources only",
+        "duration_choice": 3,
+        "resource_preference": "Free Resources Only",
         "additional_goals": "Prepare for junior data analyst interviews.",
     },
     "Self-Taught -> Cybersecurity Analyst (12 mo)": {
         "student_name": "Bilal Ahmed",
-        "education_level": "Bootcamp / Self-Taught",
+        "education_level": "Self-Taught",
         "field_of_study": "Information Technology",
-        "current_skills_text": "Networking Basics, Linux",
+        "selected_skills": ["Networking Basics", "Linux"],
         "default_proficiency": "Beginner",
-        "career_interests": ["Cybersecurity & Networking", "Cloud & DevOps"],
-        "target_career": "Cybersecurity Analyst",
+        "career_interests": ["Cybersecurity", "Cloud Computing"],
+        "target_career_choice": "Cybersecurity Analyst",
         "hours_per_day": 1.5,
-        "duration_months": 12,
-        "resource_preference": "Mostly free, open to affordable courses",
+        "duration_choice": 12,
+        "resource_preference": "Mostly Free, Affordable Paid Courses",
         "additional_goals": "Master OWASP Top 10 and log analysis.",
     },
 }
@@ -115,6 +220,26 @@ def on_top_nav_change() -> None:
     st.session_state.active_nav = st.session_state.top_nav_pills
 
 
+def add_custom_skill_callback() -> None:
+    clean_sk = st.session_state.new_custom_skill.strip()
+    if clean_sk:
+        if clean_sk not in st.session_state.custom_skill_options:
+            st.session_state.custom_skill_options.append(clean_sk)
+        if clean_sk not in st.session_state.selected_skills:
+            st.session_state.selected_skills = list(st.session_state.selected_skills) + [clean_sk]
+    st.session_state.new_custom_skill = ""
+
+
+def add_custom_interest_callback() -> None:
+    clean_int = st.session_state.new_custom_interest.strip()
+    if clean_int:
+        if clean_int not in st.session_state.custom_interest_options:
+            st.session_state.custom_interest_options.append(clean_int)
+        if clean_int not in st.session_state.career_interests:
+            st.session_state.career_interests = list(st.session_state.career_interests) + [clean_int]
+    st.session_state.new_custom_interest = ""
+
+
 def init_session_state() -> None:
     """Initialize Streamlit session state with clean empty defaults."""
     defaults: Dict[str, Any] = {
@@ -123,15 +248,24 @@ def init_session_state() -> None:
         "active_nav": "Student Profile",
         "top_nav_pills": "Student Profile",
         "student_name": "",
-        "education_level": EDUCATION_LEVELS[1],
+        "education_level": "Undergraduate (BS/BSc)",
+        "custom_education_level": "",
         "field_of_study": "",
-        "current_skills_text": "",
+        "selected_skills": [],
+        "custom_skill_options": list(SKILL_SUGGESTIONS),
+        "new_custom_skill": "",
         "default_proficiency": "Beginner",
+        "custom_proficiency": "",
         "career_interests": [],
-        "target_career": "AI Engineer",
+        "custom_interest_options": list(CAREER_INTEREST_OPTIONS),
+        "new_custom_interest": "",
+        "target_career_choice": "AI Engineer",
+        "custom_target_career": "",
         "hours_per_day": 2.0,
-        "duration_months": 6,
+        "duration_choice": 6,
+        "custom_duration_months": 9,
         "resource_preference": RESOURCE_PREFERENCES[0],
+        "custom_resource_preference": "",
         "additional_goals": "",
     }
     for k, v in defaults.items():
@@ -146,15 +280,22 @@ def reset_profile_state() -> None:
     st.session_state.workflow_result = None
     navigate_to("Student Profile")
     st.session_state.student_name = ""
-    st.session_state.education_level = EDUCATION_LEVELS[1]
+    st.session_state.education_level = "Undergraduate (BS/BSc)"
+    st.session_state.custom_education_level = ""
     st.session_state.field_of_study = ""
-    st.session_state.current_skills_text = ""
+    st.session_state.selected_skills = []
+    st.session_state.new_custom_skill = ""
     st.session_state.default_proficiency = "Beginner"
+    st.session_state.custom_proficiency = ""
     st.session_state.career_interests = []
-    st.session_state.target_career = "AI Engineer"
+    st.session_state.new_custom_interest = ""
+    st.session_state.target_career_choice = "AI Engineer"
+    st.session_state.custom_target_career = ""
     st.session_state.hours_per_day = 2.0
-    st.session_state.duration_months = 6
+    st.session_state.duration_choice = 6
+    st.session_state.custom_duration_months = 9
     st.session_state.resource_preference = RESOURCE_PREFERENCES[0]
+    st.session_state.custom_resource_preference = ""
     st.session_state.additional_goals = ""
 
 
@@ -276,14 +417,16 @@ with st.sidebar:
 result: CareerWorkflowResult | None = st.session_state.workflow_result
 render_header(active_provider, gemini_model_name, result)
 
-# Compact top pill navigation (synced with sidebar for mobile/tablet & quick switching)
+# Compact top pill navigation (single-line at 1366x768 @ 100% zoom, synced with sidebar)
 st.segmented_control(
     "Navigation",
     NAV_PAGES,
+    format_func=lambda p: COMPACT_NAV_LABELS.get(p, p),
     required=True,
     label_visibility="collapsed",
     key="top_nav_pills",
     on_change=on_top_nav_change,
+    width="stretch",
 )
 
 cards_placeholder = st.empty()
@@ -303,7 +446,7 @@ if active_page == "Student Profile":
                         st.session_state[k] = v
                     st.rerun()
 
-    with st.form("student_profile_form"):
+    with st.container(border=True):
         col_left, col_right = st.columns(2, gap="medium")
 
         with col_left:
@@ -313,36 +456,94 @@ if active_page == "Student Profile":
                 key="student_name",
                 placeholder="e.g., Ayesha Khan",
             )
-            education_level = st.selectbox("Education level *", EDUCATION_LEVELS, key="education_level")
+            education_choice = st.selectbox("Education level *", EDUCATION_LEVELS, key="education_level")
+            custom_edu = ""
+            if education_choice == "Other":
+                custom_edu = st.text_input(
+                    "Enter your education level *",
+                    key="custom_education_level",
+                    placeholder="e.g., Environmental Sciences Diploma, Bootcamp Graduate",
+                )
             field_of_study = st.text_input(
                 "Degree / field of study *",
                 key="field_of_study",
-                placeholder="e.g., Computer Science, Software Engineering",
+                placeholder="e.g., Computer Science, Business Administration, Economics, Medical Sciences",
             )
 
             st.markdown("#### C. Existing Skills")
-            current_skills_text = st.text_input(
-                "Current skills (comma-separated) *",
-                key="current_skills_text",
-                placeholder="e.g., Python, SQL, HTML, Git",
+            selected_skills = st.multiselect(
+                "Select or search skills (technical & non-technical) *",
+                options=st.session_state.custom_skill_options,
+                key="selected_skills",
+                placeholder="Search Python, React, Sales, Research, or add custom below...",
             )
-            default_proficiency = st.segmented_control(
+            sk_c1, sk_c2 = st.columns([3, 1], vertical_alignment="bottom")
+            with sk_c1:
+                new_skill = st.text_input(
+                    "Add custom skill",
+                    key="new_custom_skill",
+                    placeholder="e.g., LangChain, GIS, Clinical Trials",
+                    label_visibility="collapsed",
+                )
+            with sk_c2:
+                st.button(
+                    "+ Add Skill",
+                    key="add_custom_skill_btn",
+                    width="stretch",
+                    on_click=add_custom_skill_callback,
+                )
+
+            prof_choice = st.selectbox(
                 "Overall skill proficiency level *",
                 PROFICIENCY_LEVELS,
                 key="default_proficiency",
-                required=True,
             )
+            custom_prof = ""
+            if prof_choice == "Other":
+                custom_prof = st.text_input(
+                    "Describe your proficiency *",
+                    key="custom_proficiency",
+                    placeholder="e.g., Strong in theory, beginner in coding",
+                )
 
         with col_right:
             st.markdown("#### B. Career Preferences")
             career_interests = st.multiselect(
-                "Career interests *",
-                CAREER_INTEREST_OPTIONS,
+                "Career interests (search or add custom) *",
+                options=st.session_state.custom_interest_options,
                 key="career_interests",
+                placeholder="Search interests or add custom below...",
             )
-            target_career = st.selectbox("Target career *", career_options, key="target_career")
+            int_c1, int_c2 = st.columns([3, 1], vertical_alignment="bottom")
+            with int_c1:
+                new_interest = st.text_input(
+                    "Add custom interest",
+                    key="new_custom_interest",
+                    placeholder="e.g., AI Automation for Healthcare, Climate Technology",
+                    label_visibility="collapsed",
+                )
+            with int_c2:
+                st.button(
+                    "+ Add Custom Interest",
+                    key="add_custom_interest_btn",
+                    width="stretch",
+                    on_click=add_custom_interest_callback,
+                )
 
-            st.markdown("#### D. Learning Availability")
+            target_choice = st.selectbox(
+                "Target career (search or choose Other) *",
+                TARGET_CAREER_OPTIONS,
+                key="target_career_choice",
+            )
+            custom_career = ""
+            if target_choice == "Other / Enter Your Own Career":
+                custom_career = st.text_input(
+                    "Enter your custom target career *",
+                    key="custom_target_career",
+                    placeholder="e.g., AI Healthcare Consultant, Climate Data Scientist",
+                )
+
+            st.markdown("#### D. Learning Availability & Budget")
             avail_c1, avail_c2 = st.columns(2)
             with avail_c1:
                 hours_per_day = st.number_input(
@@ -353,50 +554,79 @@ if active_page == "Student Profile":
                     key="hours_per_day",
                 )
             with avail_c2:
-                duration_months = st.segmented_control(
+                duration_choice = st.segmented_control(
                     "Duration (months) *",
-                    [3, 6, 12],
-                    key="duration_months",
+                    [3, 6, 12, "Custom"],
+                    key="duration_choice",
                     required=True,
                 )
-            resource_preference = st.selectbox(
+            if duration_choice == "Custom":
+                duration_months = int(
+                    st.number_input(
+                        "Enter your preferred duration in months *",
+                        min_value=1,
+                        max_value=36,
+                        step=1,
+                        key="custom_duration_months",
+                    )
+                )
+            else:
+                duration_months = int(duration_choice)
+
+            budget_choice = st.selectbox(
                 "Budget / resource preference *",
                 RESOURCE_PREFERENCES,
                 key="resource_preference",
             )
+            custom_budget = ""
+            if budget_choice == "Other":
+                custom_budget = st.text_input(
+                    "Describe your budget or resource preference *",
+                    key="custom_resource_preference",
+                    placeholder="e.g., Free videos + local university library",
+                )
 
         st.markdown("#### E. Additional Goals")
         additional_goals = st.text_area(
             "Additional goals (optional)",
             key="additional_goals",
             height=68,
-            placeholder="e.g., internship preparation, portfolio projects, interview readiness...",
+            placeholder="e.g., Internship preparation, Freelancing, Remote job preparation, Portfolio development, Career change...",
         )
 
-        submitted = st.form_submit_button(
+        submitted = st.button(
             "Generate My Career Roadmap",
             type="primary",
             icon=":material/rocket_launch:",
             width="stretch",
+            key="generate_roadmap_btn",
         )
 
     if submitted:
         st.session_state.workflow_result = None
         result = None
 
-        skills_list = [s.strip() for s in current_skills_text.split(",") if s.strip()]
-        proficiency_map = {s: default_proficiency for s in skills_list}
+        final_education = custom_edu.strip() if education_choice == "Other" else education_choice
+        final_target = custom_career.strip() if target_choice == "Other / Enter Your Own Career" else target_choice
+        final_prof = custom_prof.strip() if prof_choice == "Other" else prof_choice
+        final_budget = custom_budget.strip() if budget_choice == "Other" else budget_choice
+
+        # Deduplicate skills cleanly
+        skills_list = list(dict.fromkeys(s.strip() for s in selected_skills if s.strip()))
+        proficiency_map = {s: final_prof for s in skills_list}
+        interests_list = list(dict.fromkeys(i.strip() for i in career_interests if i.strip()))
+
         profile = StudentProfile(
             student_name=student_name,
-            education_level=education_level,
+            education_level=final_education,
             field_of_study=field_of_study,
             current_skills=skills_list,
             skill_proficiency=proficiency_map,
-            career_interests=career_interests,
-            target_career=target_career,
+            career_interests=interests_list,
+            target_career=final_target,
             hours_per_day=float(hours_per_day),
             duration_months=int(duration_months),
-            resource_preference=resource_preference,
+            resource_preference=final_budget,
             additional_goals=additional_goals,
         )
 

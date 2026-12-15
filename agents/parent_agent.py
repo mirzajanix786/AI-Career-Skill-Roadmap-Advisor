@@ -246,6 +246,18 @@ class ParentAgent(BaseAgent):
         first_skill = priority_skills[0] if priority_skills else skills_block["technical"][0]
         first_project = projects[0]["title"] if projects else f"{career_title} Starter Project"
 
+        next_steps = [
+            f"Schedule your {profile.hours_per_day}-hour daily study block ({profile.study_days_per_week} days/week).",
+            f"Start with your top-priority skill: {first_skill}.",
+            f"Complete Month 1 objective: {months[0]['focus']}.",
+            f"Initialize your first GitHub repository for: {months[0]['mini_project']}.",
+        ]
+        if "Not Sure" in profile.overall_proficiency():
+            next_steps.insert(
+                0,
+                f"Complete a 30-minute self-assessment on {first_skill} before starting Month 1 so your starting baseline is verified.",
+            )
+
         return {
             "student_profile_summary": (
                 f"{name} ({profile.education_level} in {profile.field_of_study}) has existing skills in "
@@ -276,10 +288,5 @@ class ParentAgent(BaseAgent):
                 f"Interview Preparation: Practice beginner, intermediate, and project-defense questions on "
                 f"{', '.join(priority_skills[:4])}, trade-offs you made in {first_project}, and debugging steps."
             ),
-            "next_steps": [
-                f"Schedule your {profile.hours_per_day}-hour daily study block ({profile.study_days_per_week} days/week).",
-                f"Start with your top-priority skill: {first_skill}.",
-                f"Complete Month 1 objective: {months[0]['focus']}.",
-                f"Initialize your first GitHub repository for: {months[0]['mini_project']}.",
-            ],
+            "next_steps": next_steps,
         }

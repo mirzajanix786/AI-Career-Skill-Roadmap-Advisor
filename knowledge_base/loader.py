@@ -21,24 +21,45 @@ class CareerKnowledgeBase:
         if not name:
             return None
         if name in self._careers:
-            return self._careers[name]
+            return dict(self._careers[name])
         lowered = name.strip().lower()
         for key, value in self._careers.items():
-            if key.lower() == lowered or lowered in key.lower() or key.lower() in lowered:
-                return value
+            if key.lower() == lowered:
+                return dict(value)
         return None
 
     def match_best_career(self, target_career: str, interests: str = "") -> Dict[str, Any]:
-        """Return the closest matching career profile from the knowledge base."""
+        """
+        Return the exact Knowledge Base career if found, or synthesize a custom-career
+        context backed by the closest supporting Knowledge Base profile.
+        """
         direct = self.get_career(target_career)
         if direct:
+            direct["is_custom_career"] = False
             return direct
+
         combined = f"{target_career} {interests}".lower()
-        for key, profile in self._careers.items():
-            tokens = [t for t in key.lower().replace("/", " ").split() if len(t) > 2]
-            if any(tok in combined for tok in tokens):
-                return profile
-        return self._careers["Software Developer"]
+        # Heuristic matching to find the closest supporting KB profile
+        keyword_map = [
+            (("healthcare", "climate", "data scientist", "data science", "research"), "Data Scientist"),
+            (("ai", "llm", "ml", "nlp", "vision", "automation", "robotics"), "AI Engineer"),
+            (("full stack", "fullstack", "next.js", "react", "web"), "Full Stack Developer"),
+            (("e-commerce", "ecommerce", "business", "financial", "marketing", "product", "analyst"), "Data Analyst"),
+            (("cyber", "security"), "Cybersecurity Analyst"),
+            (("cloud", "devops"), "Cloud Engineer"),
+            (("ui", "ux", "design", "graphic"), "UI/UX Designer"),
+        ]
+        supporting_key = "Software Developer"
+        for tokens, kb_key in keyword_map:
+            if any(tok in combined for tok in tokens) and kb_key in self._careers:
+                supporting_key = kb_key
+                break
+
+        base = dict(self._careers[supporting_key])
+        base["title"] = target_career.strip() or supporting_key
+        base["supporting_kb_career"] = supporting_key
+        base["is_custom_career"] = True
+        return base
 
     def get_all_careers(self) -> Dict[str, Dict[str, Any]]:
         return dict(self._careers)

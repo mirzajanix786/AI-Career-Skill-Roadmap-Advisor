@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 from typing import Any, Dict, List
 
 import streamlit as st
@@ -7,6 +8,7 @@ import streamlit as st
 from agents import AgentMessage, AgentStatus
 from orchestrator import CareerWorkflowResult
 from utils import generate_roadmap_pdf
+from .styles import hero_3d_svg
 
 STATUS_BADGES: Dict[str, str] = {
     AgentStatus.IDLE: ":gray-badge[:material/hourglass_empty: Idle]",
@@ -25,24 +27,40 @@ GAP_BADGES: Dict[str, str] = {
 
 
 def render_header(active_provider: str, model_name: str, result: CareerWorkflowResult | None) -> None:
-    """Render a compact, Light Premium SaaS header."""
-    with st.container(border=True):
-        left, right = st.columns([4, 2], vertical_alignment="center")
-        with left:
-            st.markdown("### :material/school: AI Career & Skill Roadmap Advisor")
-            st.caption(
-                "Personalized multi-agent career guidance powered by a 3-agent Parent-Child hierarchy."
-            )
-        with right:
-            provider_label = {
-                "gemini": f":green-badge[:material/bolt: Gemini Live ({model_name})]",
-                "openai": ":blue-badge[:material/smart_toy: OpenAI Live]",
-                "demo": ":orange-badge[:material/science: Demo Mode]",
-            }.get(active_provider, ":gray-badge[Auto]")
-            st.markdown(f"**Execution Mode:** {provider_label}")
-            if result is not None:
-                student_name = result.profile.student_name.strip() or "Student"
-                st.caption(f"Active Report: {student_name} · {result.profile.target_career} · Run `{result.run_id}`")
+    """Render a compact Soft-3D Light Premium Hero section."""
+    provider_text = {
+        "gemini": f"Gemini Live ({html.escape(model_name)})",
+        "openai": "OpenAI Live",
+        "demo": "Demo Mode (Offline KB)",
+    }.get(active_provider, "Auto Provider")
+
+    report_pill = ""
+    if result is not None:
+        student_name = html.escape(result.profile.student_name.strip() or "Student")
+        target = html.escape(result.profile.target_career)
+        report_pill = (
+            f'<span class="lp-pill">Active Report: <strong>{student_name}</strong> · '
+            f'{target} (<code>{html.escape(result.run_id)}</code>)</span>'
+        )
+
+    st.html(
+        f"""
+        <div class="lp-hero">
+          <div class="lp-hero-left">
+            <div class="lp-hero-eyebrow">3-Agent Hierarchical AI Platform</div>
+            <h1 class="lp-hero-title">AI Career &amp; Skill Roadmap Advisor</h1>
+            <p class="lp-hero-sub">
+              Personalized career matching, skill-gap analysis, and realistic month-wise roadmaps.
+            </p>
+            <div class="lp-hero-meta">
+              <span class="lp-pill">Provider: <strong>{provider_text}</strong></span>
+              {report_pill}
+            </div>
+          </div>
+          <div class="lp-hero-3d">{hero_3d_svg()}</div>
+        </div>
+        """
+    )
 
 
 def render_agent_status_cards(snapshots: Dict[str, Dict[str, str]]) -> None:
@@ -149,6 +167,27 @@ def render_student_dashboard(result: CareerWorkflowResult | None) -> None:
             for m in months[:3]:
                 if isinstance(m, dict):
                     st.markdown(f"- **{m.get('month', '')}:** {m.get('focus', '')}")
+
+    if months:
+        nodes_html = "".join(
+            f'<div class="lp-timeline-node">'
+            f'<div style="font-size:0.74rem;font-weight:700;color:#8C6D32;">{html.escape(str(m.get("month", "")))}</div>'
+            f'<div style="font-size:0.8rem;font-weight:600;color:#253247;margin:2px 0;">{html.escape(str(m.get("focus", ""))[:46])}</div>'
+            f'<div style="font-size:0.72rem;color:#737373;">~{html.escape(str(m.get("estimated_hours", "")))} hrs</div>'
+            f"</div>"
+            for m in months[:6]
+            if isinstance(m, dict)
+        )
+        st.html(
+            f"""
+            <div style="margin-top:0.3rem;">
+              <div style="font-size:0.85rem;font-weight:600;color:#253247;margin-bottom:0.25rem;">
+                Career Journey Milestone Path
+              </div>
+              <div class="lp-timeline-strip">{nodes_html}</div>
+            </div>
+            """
+        )
 
 
 def render_career_recommendations(result: CareerWorkflowResult | None) -> None:
@@ -257,10 +296,33 @@ def render_skill_gap_analysis(result: CareerWorkflowResult | None) -> None:
 
 
 def render_agent_collaboration(result: CareerWorkflowResult | None) -> None:
-    """Render Agent Contributions and structured inter-agent communication."""
+    """Render 3-Agent Hierarchy Diagram, Contributions, and Communication Log."""
     if result is None:
         st.info("Submit your Student Profile first to inspect Agent Contributions & Communication.", icon=":material/lightbulb:")
         return
+
+    snaps = result.agent_snapshots
+    st.html(
+        f"""
+        <div class="lp-hierarchy-wrap">
+          <div class="lp-node-card lp-node-parent">
+            <div style="font-weight:700;color:#253247;">Parent Agent · Career Coordinator</div>
+            <div style="font-size:0.78rem;color:#737373;">Status: {html.escape(snaps['Parent Agent']['status'])} · {html.escape(snaps['Parent Agent']['activity'])}</div>
+          </div>
+          <div style="font-size:0.78rem;color:#8C6D32;font-weight:600;">↓ Delegates &amp; Supervises ↓</div>
+          <div class="lp-children-row">
+            <div class="lp-node-card lp-node-child">
+              <div style="font-weight:700;color:#253247;">Child Agent 1 · Career &amp; Skills Analyst</div>
+              <div style="font-size:0.78rem;color:#737373;">Status: {html.escape(snaps['Child Agent 1']['status'])} · {html.escape(snaps['Child Agent 1']['activity'])}</div>
+            </div>
+            <div class="lp-node-card lp-node-child">
+              <div style="font-weight:700;color:#253247;">Child Agent 2 · Career Planner &amp; Reviewer</div>
+              <div style="font-size:0.78rem;color:#737373;">Status: {html.escape(snaps['Child Agent 2']['status'])} · {html.escape(snaps['Child Agent 2']['activity'])}</div>
+            </div>
+          </div>
+        </div>
+        """
+    )
 
     st.markdown("#### :material/diversity_3: Individual Agent Contributions")
     c_p, c_1, c_2 = st.columns(3)

@@ -170,13 +170,13 @@ def test_streamlit_7_tabs_and_consecutive_profiles_no_stale_state() -> None:
     at.sidebar.segmented_control[0].set_value("Demo Mode").run()
 
     # --- Submission 1: Ayesha Khan -> AI Engineer ---
-    at.text_input(key="student_name").set_value("Ayesha Khan")
-    at.text_input(key="field_of_study").set_value("Computer Science")
-    at.text_input(key="current_skills_text").set_value("Python, HTML, Git")
-    at.multiselect(key="career_interests").set_value(["Artificial Intelligence & LLMs"])
-    at.selectbox(key="target_career").set_value("AI Engineer")
-    at.number_input(key="hours_per_day").set_value(2.5)
-    at.segmented_control(key="duration_months").set_value(6)
+    at.text_input(key="student_name").set_value("Ayesha Khan").run()
+    at.text_input(key="field_of_study").set_value("Computer Science").run()
+    at.multiselect(key="selected_skills").set_value(["Python", "HTML", "Git"]).run()
+    at.multiselect(key="career_interests").set_value(["Artificial Intelligence & LLMs"]).run()
+    at.selectbox(key="target_career_choice").set_value("AI Engineer").run()
+    at.number_input(key="hours_per_day").set_value(2.5).run()
+    at.segmented_control(key="duration_choice").set_value(6).run()
 
     submit_btn = [b for b in at.button if "Generate My Career Roadmap" in b.label][0]
     submit_btn.click().run()
@@ -194,14 +194,14 @@ def test_streamlit_7_tabs_and_consecutive_profiles_no_stale_state() -> None:
     assert not at.exception
 
     # --- Submission 2: Bilal Ahmed -> Cybersecurity Analyst ---
-    at.text_input(key="student_name").set_value("Bilal Ahmed")
-    at.selectbox(key="education_level").set_value("Bootcamp / Self-Taught")
-    at.text_input(key="field_of_study").set_value("Information Technology")
-    at.text_input(key="current_skills_text").set_value("Networking Basics, Linux")
-    at.multiselect(key="career_interests").set_value(["Cybersecurity & Networking"])
-    at.selectbox(key="target_career").set_value("Cybersecurity Analyst")
-    at.number_input(key="hours_per_day").set_value(1.5)
-    at.segmented_control(key="duration_months").set_value(12)
+    at.text_input(key="student_name").set_value("Bilal Ahmed").run()
+    at.selectbox(key="education_level").set_value("Self-Taught").run()
+    at.text_input(key="field_of_study").set_value("Information Technology").run()
+    at.multiselect(key="selected_skills").set_value(["Networking Basics", "Linux"]).run()
+    at.multiselect(key="career_interests").set_value(["Cybersecurity"]).run()
+    at.selectbox(key="target_career_choice").set_value("Cybersecurity Analyst").run()
+    at.number_input(key="hours_per_day").set_value(1.5).run()
+    at.segmented_control(key="duration_choice").set_value(12).run()
 
     submit_btn = [b for b in at.button if "Generate My Career Roadmap" in b.label][0]
     submit_btn.click().run()
@@ -458,11 +458,11 @@ def test_no_automatic_pdf_generation_or_download_across_modes(monkeypatch: pytes
     assert call_count == 0
 
     # 4. Generate a career roadmap: no automatic PDF generation/download
-    at.text_input(key="student_name").set_value("Zainab Raza")
-    at.text_input(key="field_of_study").set_value("Software Engineering")
-    at.text_input(key="current_skills_text").set_value("Web Development")
-    at.multiselect(key="career_interests").set_value(["Data & Analytics"])
-    at.selectbox(key="target_career").set_value("Data Scientist")
+    at.text_input(key="student_name").set_value("Zainab Raza").run()
+    at.text_input(key="field_of_study").set_value("Software Engineering").run()
+    at.multiselect(key="selected_skills").set_value(["Web Development"]).run()
+    at.multiselect(key="career_interests").set_value(["Data & Analytics"]).run()
+    at.selectbox(key="target_career_choice").set_value("Data Scientist").run()
     submit_btn = [b for b in at.button if "Generate My Career Roadmap" in b.label][0]
     submit_btn.click().run()
     assert not at.exception
@@ -484,3 +484,122 @@ def test_no_automatic_pdf_generation_or_download_across_modes(monkeypatch: pytes
     pdf_bytes = pdf_exporter.generate_roadmap_pdf(res.final_roadmap, res.profile)
     assert call_count == 1
     assert pdf_bytes.startswith(b"%PDF")
+
+
+@pytest.mark.parametrize(
+    "edu_choice,custom_edu,field,custom_interest,target_choice,custom_target,skills,dur_choice,custom_dur,budget",
+    [
+        # Test A: Self-Taught, AI Automation for Healthcare, AI Healthcare Consultant, Python+Prompt Eng, 9 mo, Scholarship-Based
+        (
+            "Self-Taught",
+            "",
+            "Healthcare Technology",
+            "AI Automation for Healthcare",
+            "Other / Enter Your Own Career",
+            "AI Healthcare Consultant",
+            ["Python", "Prompt Engineering"],
+            "Custom",
+            9,
+            "Scholarship-Based Learning",
+        ),
+        # Test B: Other — Environmental Sciences, Climate Technology, Climate Data Scientist, Research+Statistics, 18 mo
+        (
+            "Other",
+            "Environmental Sciences",
+            "Environmental Sciences",
+            "Climate Technology",
+            "Other / Enter Your Own Career",
+            "Climate Data Scientist",
+            ["Research", "Statistics"],
+            "Custom",
+            18,
+            "Free Resources Only",
+        ),
+        # Test C: Undergraduate, Web Development and AI, AI-Powered Full Stack Developer, React/Next.js/JS, 4 mo
+        (
+            "Undergraduate (BS/BSc)",
+            "",
+            "Computer Science",
+            "Web Development and AI",
+            "Other / Enter Your Own Career",
+            "AI-Powered Full Stack Developer",
+            ["React", "Next.js", "JavaScript"],
+            "Custom",
+            4,
+            "Balanced Free and Paid Resources",
+        ),
+        # Test D: High School, Business & Entrepreneurship, E-commerce Business Consultant, Sales+Communication, 12 mo
+        (
+            "High School / Intermediate",
+            "",
+            "Commerce",
+            "Business & Entrepreneurship",
+            "Other / Enter Your Own Career",
+            "E-commerce Business Consultant",
+            ["Sales", "Communication"],
+            12,
+            12,
+            "Free Resources Only",
+        ),
+    ],
+)
+def test_custom_dynamic_inputs_frontend_to_final_report(
+    edu_choice: str,
+    custom_edu: str,
+    field: str,
+    custom_interest: str,
+    target_choice: str,
+    custom_target: str,
+    skills: list[str],
+    dur_choice,
+    custom_dur: int,
+    budget: str,
+) -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "app.py"))
+    at = AppTest.from_file(app_path, default_timeout=30)
+    at.run()
+    at.sidebar.segmented_control[0].set_value("Demo Mode").run()
+
+    at.selectbox(key="education_level").set_value(edu_choice).run()
+    if edu_choice == "Other":
+        at.text_input(key="custom_education_level").set_value(custom_edu).run()
+
+    at.text_input(key="field_of_study").set_value(field).run()
+
+    # Add custom interest via "+ Add Custom Interest"
+    if custom_interest in at.multiselect(key="career_interests").options:
+        at.multiselect(key="career_interests").set_value([custom_interest]).run()
+    else:
+        at.text_input(key="new_custom_interest").set_value(custom_interest).run()
+        at.button(key="add_custom_interest_btn").click().run()
+        assert custom_interest in at.session_state["career_interests"]
+
+    at.multiselect(key="selected_skills").set_value(skills).run()
+
+    at.selectbox(key="target_career_choice").set_value(target_choice).run()
+    if target_choice == "Other / Enter Your Own Career":
+        at.text_input(key="custom_target_career").set_value(custom_target).run()
+
+    at.segmented_control(key="duration_choice").set_value(dur_choice).run()
+    if dur_choice == "Custom":
+        at.number_input(key="custom_duration_months").set_value(custom_dur).run()
+
+    at.selectbox(key="resource_preference").set_value(budget).run()
+
+    at.button(key="generate_roadmap_btn").click().run()
+    assert not at.exception
+    assert not at.error
+
+    res = at.session_state["workflow_result"]
+    assert res is not None
+    expected_edu = custom_edu if edu_choice == "Other" else edu_choice
+    assert res.profile.education_level == expected_edu
+    assert custom_interest in res.profile.career_interests
+    assert res.profile.target_career == custom_target
+    assert res.profile.duration_months == custom_dur
+    assert res.profile.resource_preference == budget
+    assert res.final_roadmap["recommended_career"] == custom_target
+    assert len(res.final_roadmap["month_wise_roadmap"]) == custom_dur
+    assert validate_final_roadmap(res.final_roadmap) == []
