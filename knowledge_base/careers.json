@@ -1,0 +1,726 @@
+{
+  "AI Engineer": {
+    "title": "AI Engineer",
+    "description": "Designs, builds, and deploys machine learning, deep learning, and generative AI systems into production applications.",
+    "required_technical_skills": [
+      "Python",
+      "Data Structures & Algorithms",
+      "Git and Version Control",
+      "Linear Algebra",
+      "Probability and Statistics",
+      "NumPy",
+      "Pandas",
+      "Data Cleaning and Preprocessing",
+      "Scikit-learn",
+      "Regression and Classification",
+      "Model Evaluation",
+      "Feature Engineering",
+      "Neural Networks",
+      "PyTorch",
+      "Computer Vision Fundamentals",
+      "LLM APIs",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Databases",
+      "Retrieval-Augmented Generation (RAG)",
+      "RAG Evaluation",
+      "FastAPI",
+      "REST APIs",
+      "SQL and Database Basics",
+      "Testing and Debugging",
+      "Application Deployment",
+      "Basic Docker and MLOps"
+    ],
+    "categorized_skills": {
+      "Programming": ["Python", "Data Structures & Algorithms", "Git and Version Control"],
+      "Mathematics and Data": ["Linear Algebra", "Probability and Statistics", "NumPy", "Pandas", "Data Cleaning and Preprocessing"],
+      "Machine Learning": ["Scikit-learn", "Regression and Classification", "Model Evaluation", "Feature Engineering"],
+      "Deep Learning": ["Neural Networks", "PyTorch", "Computer Vision Fundamentals"],
+      "LLM Development": ["LLM APIs", "Prompt Engineering", "Embeddings", "Vector Databases", "Retrieval-Augmented Generation (RAG)", "RAG Evaluation"],
+      "Backend and Deployment": ["FastAPI", "REST APIs", "SQL and Database Basics", "Testing and Debugging", "Application Deployment", "Basic Docker and MLOps"]
+    },
+    "required_soft_skills": [
+      "Analytical Problem Solving",
+      "Technical Communication",
+      "Iterative Experimentation",
+      "Critical Evaluation of AI Outputs"
+    ],
+    "beginner_learning_sequence": [
+      "Python fundamentals & Git",
+      "Math basics (linear algebra, probability) & NumPy/Pandas",
+      "Classical Machine Learning with Scikit-learn",
+      "Neural Networks & PyTorch fundamentals",
+      "LLM APIs, RAG, and production API deployment"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Document Q&A Assistant with RAG",
+        "description": "Build a question-answering app over PDF/text documents using embeddings and an LLM API.",
+        "skills_practiced": ["Python", "LLMs & Prompt Engineering", "APIs & Backend Integration (FastAPI/REST)"]
+      },
+      {
+        "title": "Student Exam Score Predictor",
+        "description": "Train and evaluate regression/classification models on educational data with clean validation.",
+        "skills_practiced": ["Python", "Machine Learning (Scikit-learn)"]
+      },
+      {
+        "title": "Image Classifier Web App",
+        "description": "Fine-tune a pretrained PyTorch vision model and expose predictions via a simple web UI.",
+        "skills_practiced": ["Deep Learning (PyTorch)", "Git & Version Control"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "Python Official Documentation & Tutorial",
+        "url": "https://docs.python.org/3/tutorial/",
+        "type": "Free",
+        "source": "Python Software Foundation"
+      },
+      {
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/",
+        "type": "Free",
+        "source": "PyTorch"
+      },
+      {
+        "title": "Scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "type": "Free",
+        "source": "Scikit-learn"
+      },
+      {
+        "title": "Google AI for Developers (Gemini Docs)",
+        "url": "https://ai.google.dev/gemini-api/docs",
+        "type": "Free",
+        "source": "Google"
+      }
+    ]
+  },
+  "Data Scientist": {
+    "title": "Data Scientist",
+    "description": "Extracts actionable insights from complex datasets using statistical modeling, machine learning, experimentation, and interactive data applications.",
+    "required_technical_skills": [
+      "Python",
+      "SQL",
+      "NumPy",
+      "Pandas",
+      "Data Cleaning",
+      "Statistics and Probability",
+      "Exploratory Data Analysis",
+      "Data Visualization (Matplotlib & Seaborn)",
+      "Machine Learning (Scikit-learn)",
+      "Feature Engineering",
+      "Model Evaluation",
+      "Deployment (Streamlit)"
+    ],
+    "categorized_skills": {
+      "Programming & Querying": ["Python", "SQL"],
+      "Data Wrangling & Analysis": ["NumPy", "Pandas", "Data Cleaning", "Exploratory Data Analysis"],
+      "Math, Stats & Visualization": ["Statistics and Probability", "Data Visualization (Matplotlib & Seaborn)"],
+      "Machine Learning & Deployment": ["Machine Learning (Scikit-learn)", "Feature Engineering", "Model Evaluation", "Deployment (Streamlit)"]
+    },
+    "required_soft_skills": [
+      "Statistical Thinking",
+      "Storytelling with Data",
+      "Domain Curiosity",
+      "Stakeholder Communication"
+    ],
+    "beginner_learning_sequence": [
+      "Python and SQL fundamentals",
+      "Pandas, NumPy, Data Cleaning and Exploratory Data Analysis",
+      "Statistics, Probability, Visualization and A/B Testing",
+      "Supervised and Unsupervised Machine Learning",
+      "Feature Engineering and Model Evaluation",
+      "Streamlit, Deployment and Portfolio Preparation"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Sales Data Analysis",
+        "problem_statement": "Retail teams struggle to identify seasonal revenue drivers, regional anomalies, and underperforming product categories from raw transaction exports.",
+        "description": "Clean messy retail transaction records with Pandas, compute KPIs in SQL, and visualize revenue trends with Matplotlib and Seaborn.",
+        "skills_practiced": ["Python", "SQL", "Pandas", "Data Cleaning", "Data Visualization (Matplotlib & Seaborn)"]
+      },
+      {
+        "title": "A/B Testing Analysis Notebook",
+        "problem_statement": "Product teams risk shipping website changes based on random fluctuations instead of statistically significant user behavior differences.",
+        "description": "Design and evaluate an experiment using hypothesis testing, p-values, and confidence intervals to recommend a rollout decision.",
+        "skills_practiced": ["Statistics and Probability", "Exploratory Data Analysis"]
+      },
+      {
+        "title": "Customer Churn Prediction",
+        "problem_statement": "Subscription businesses lose recurring revenue when at-risk customers cancel before retention teams can intervene.",
+        "description": "Engineer behavioral features, train supervised classification models with Scikit-learn, and evaluate precision-recall trade-offs.",
+        "skills_practiced": ["Machine Learning (Scikit-learn)", "Feature Engineering", "Model Evaluation"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "Kaggle Learn Micro-Courses (Python, Pandas, SQL, ML)",
+        "url": "https://www.kaggle.com/learn",
+        "type": "Free",
+        "source": "Kaggle"
+      },
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "type": "Free",
+        "source": "SQLBolt"
+      },
+      {
+        "title": "Khan Academy: Statistics and Probability",
+        "url": "https://www.khanacademy.org/math/statistics-probability",
+        "type": "Free",
+        "source": "Khan Academy"
+      },
+      {
+        "title": "Pandas User Guide: Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+        "type": "Free",
+        "source": "Pandas"
+      },
+      {
+        "title": "Matplotlib Official Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html",
+        "type": "Free",
+        "source": "Matplotlib"
+      },
+      {
+        "title": "Seaborn Official Tutorial",
+        "url": "https://seaborn.pydata.org/tutorial.html",
+        "type": "Free",
+        "source": "Seaborn"
+      },
+      {
+        "title": "Scikit-learn Preprocessing & Feature Engineering",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "type": "Free",
+        "source": "Scikit-learn"
+      },
+      {
+        "title": "Scikit-learn Model Evaluation & Scoring",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "type": "Free",
+        "source": "Scikit-learn"
+      }
+    ]
+  },
+  "Data Analyst": {
+    "title": "Data Analyst",
+    "description": "Collects, cleans, analyzes, and visualizes structured business data to answer operational questions and build dashboards.",
+    "required_technical_skills": [
+      "SQL",
+      "Excel / Spreadsheets",
+      "Python or R Basics",
+      "Data Cleaning & Transformation",
+      "BI Dashboards (Power BI / Tableau)",
+      "Descriptive Statistics",
+      "Data Visualization"
+    ],
+    "required_soft_skills": [
+      "Attention to Detail",
+      "Business Acumen",
+      "Clear Reporting",
+      "Structured Problem Solving"
+    ],
+    "beginner_learning_sequence": [
+      "Spreadsheet formulas, pivot tables, and data cleaning",
+      "SQL queries (SELECT, JOIN, GROUP BY, window functions)",
+      "Descriptive statistics & KPI definition",
+      "Interactive dashboards in Power BI or Tableau",
+      "Python/Pandas automation for repeatable reports"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Sales & Revenue KPI Dashboard",
+        "description": "Build an interactive dashboard tracking monthly revenue, regional trends, and top products.",
+        "skills_practiced": ["SQL", "BI Dashboards (Power BI / Tableau)", "Data Visualization"]
+      },
+      {
+        "title": "E-Commerce Funnel Analysis in SQL",
+        "description": "Write SQL queries to measure conversion drop-offs across user journey stages.",
+        "skills_practiced": ["SQL", "Descriptive Statistics"]
+      },
+      {
+        "title": "Automated Weekly Excel/Python Report",
+        "description": "Clean messy CSV exports and generate summary metrics automatically.",
+        "skills_practiced": ["Excel / Spreadsheets", "Python or R Basics"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "Kaggle Learn: Intro to SQL & Pandas",
+        "url": "https://www.kaggle.com/learn",
+        "type": "Free",
+        "source": "Kaggle"
+      },
+      {
+        "title": "Microsoft Learn: Power BI Training",
+        "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+        "type": "Free",
+        "source": "Microsoft Learn"
+      },
+      {
+        "title": "SQLite Official Documentation",
+        "url": "https://www.sqlite.org/docs.html",
+        "type": "Free",
+        "source": "SQLite"
+      }
+    ]
+  },
+  "Software Developer": {
+    "title": "Software Developer",
+    "description": "Designs, writes, tests, and maintains reliable software applications, backend services, and developer tools.",
+    "required_technical_skills": [
+      "Programming Language (Python / Java / C# / JS)",
+      "Data Structures & Algorithms",
+      "Object-Oriented & Modular Design",
+      "Git & GitHub",
+      "SQL & Databases",
+      "REST APIs",
+      "Unit Testing & Debugging"
+    ],
+    "required_soft_skills": [
+      "Logical Thinking",
+      "Code Review & Collaboration",
+      "Documentation",
+      "Debugging Persistence"
+    ],
+    "beginner_learning_sequence": [
+      "Core programming syntax, functions, and OOP",
+      "Data structures, algorithms, and complexity basics",
+      "Git workflows, unit testing, and clean code",
+      "Databases (SQL) and building REST APIs",
+      "Full-feature application with tests and deployment"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Task & Expense Tracker CLI/API",
+        "description": "Build a modular CRUD application backed by SQLite with unit tests.",
+        "skills_practiced": ["Programming Language (Python / Java / C# / JS)", "SQL & Databases", "Unit Testing & Debugging"]
+      },
+      {
+        "title": "Library or Student Management Backend",
+        "description": "Design REST endpoints with input validation, authentication, and clean error handling.",
+        "skills_practiced": ["REST APIs", "Object-Oriented & Modular Design"]
+      },
+      {
+        "title": "Algorithm & Data Structure Visualizer",
+        "description": "Implement sorting/graph algorithms cleanly with automated test coverage.",
+        "skills_practiced": ["Data Structures & Algorithms", "Git & GitHub"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "freeCodeCamp Curriculum",
+        "url": "https://www.freecodecamp.org/learn/",
+        "type": "Free",
+        "source": "freeCodeCamp"
+      },
+      {
+        "title": "Git Official Documentation",
+        "url": "https://git-scm.com/doc",
+        "type": "Free",
+        "source": "Git"
+      },
+      {
+        "title": "Developer Roadmaps (roadmap.sh)",
+        "url": "https://roadmap.sh/",
+        "type": "Free",
+        "source": "roadmap.sh"
+      }
+    ]
+  },
+  "Web Developer": {
+    "title": "Web Developer",
+    "description": "Builds responsive, accessible, and interactive websites and full-stack web applications.",
+    "required_technical_skills": [
+      "HTML5 & Semantic Markup",
+      "CSS3 & Responsive Design",
+      "JavaScript (ES6+)",
+      "Frontend Framework (React / Next.js)",
+      "Backend & APIs (Node.js / Python)",
+      "SQL / NoSQL Databases",
+      "Git & Browser DevTools"
+    ],
+    "required_soft_skills": [
+      "User-Centric Thinking",
+      "Attention to Visual Detail",
+      "Cross-Team Communication",
+      "Continuous Learning"
+    ],
+    "beginner_learning_sequence": [
+      "HTML5 semantics and modern CSS (Flexbox, Grid)",
+      "JavaScript fundamentals & DOM manipulation",
+      "Git, GitHub, and responsive portfolio projects",
+      "React components, state, and API fetching",
+      "Backend REST APIs, database persistence, and deployment"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Responsive Personal Portfolio Website",
+        "description": "Design an accessible, mobile-first portfolio showcasing projects and contact forms.",
+        "skills_practiced": ["HTML5 & Semantic Markup", "CSS3 & Responsive Design"]
+      },
+      {
+        "title": "Full-Stack Notes / Study Planner App",
+        "description": "Build a React frontend connected to a REST API and database.",
+        "skills_practiced": ["JavaScript (ES6+)", "Frontend Framework (React / Next.js)", "Backend & APIs (Node.js / Python)"]
+      },
+      {
+        "title": "Public API Explorer Dashboard",
+        "description": "Fetch, filter, and paginate live data from a public REST API with clean error states.",
+        "skills_practiced": ["JavaScript (ES6+)", "Git & Browser DevTools"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "MDN Web Docs (Learn Web Development)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn",
+        "type": "Free",
+        "source": "Mozilla MDN"
+      },
+      {
+        "title": "freeCodeCamp Responsive Web & JS",
+        "url": "https://www.freecodecamp.org/learn/",
+        "type": "Free",
+        "source": "freeCodeCamp"
+      },
+      {
+        "title": "React Official Documentation",
+        "url": "https://react.dev/learn",
+        "type": "Free",
+        "source": "React"
+      }
+    ]
+  },
+  "Cybersecurity Analyst": {
+    "title": "Cybersecurity Analyst",
+    "description": "Protects networks, systems, and applications by monitoring threats, assessing vulnerabilities, and responding to incidents.",
+    "required_technical_skills": [
+      "Computer Networking (TCP/IP, DNS, HTTP)",
+      "Linux & Command Line",
+      "Operating System Security",
+      "Web Security & OWASP Top 10",
+      "Vulnerability Assessment",
+      "Log Analysis & SIEM Basics",
+      "Python / Bash Scripting"
+    ],
+    "required_soft_skills": [
+      "Investigative Mindset",
+      "Calm Under Pressure",
+      "Ethical Integrity",
+      "Clear Incident Reporting"
+    ],
+    "beginner_learning_sequence": [
+      "Networking fundamentals (OSI, TCP/IP, DNS, ports)",
+      "Linux administration & Bash/Python scripting",
+      "Security principles (CIA triad, IAM, encryption)",
+      "Web vulnerabilities (OWASP Top 10) & defensive hardening",
+      "Log analysis, packet inspection, and incident response labs"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Network Traffic & Log Analyzer Script",
+        "description": "Write a Python script to parse auth/web logs and flag suspicious brute-force patterns.",
+        "skills_practiced": ["Python / Bash Scripting", "Log Analysis & SIEM Basics"]
+      },
+      {
+        "title": "OWASP Top 10 Vulnerability Audit Report",
+        "description": "Assess a local practice web app and document findings with concrete remediation steps.",
+        "skills_practiced": ["Web Security & OWASP Top 10", "Vulnerability Assessment"]
+      },
+      {
+        "title": "Linux Hardening Checklist & Automation",
+        "description": "Configure firewall rules, SSH hardening, and user permissions in a VM lab.",
+        "skills_practiced": ["Linux & Command Line", "Operating System Security"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "OWASP Top Ten Project",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "type": "Free",
+        "source": "OWASP"
+      },
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework",
+        "type": "Free",
+        "source": "NIST"
+      },
+      {
+        "title": "roadmap.sh Cyber Security Path",
+        "url": "https://roadmap.sh/cyber-security",
+        "type": "Free",
+        "source": "roadmap.sh"
+      }
+    ]
+  },
+  "Cloud Engineer": {
+    "title": "Cloud Engineer",
+    "description": "Architects, automates, and operates scalable cloud infrastructure, containers, and CI/CD pipelines.",
+    "required_technical_skills": [
+      "Linux & Networking Basics",
+      "Cloud Platforms (AWS / Azure / GCP)",
+      "Docker & Containers",
+      "Infrastructure as Code (Terraform)",
+      "CI/CD Pipelines (GitHub Actions)",
+      "Monitoring & Logging",
+      "Python / Bash Scripting"
+    ],
+    "required_soft_skills": [
+      "Systems Thinking",
+      "Reliability & Ownership",
+      "Cross-Functional Collaboration",
+      "Cost & Security Awareness"
+    ],
+    "beginner_learning_sequence": [
+      "Linux, networking, and Git fundamentals",
+      "Core cloud services (compute, storage, IAM, VPC)",
+      "Containerizing apps with Docker",
+      "CI/CD automation with GitHub Actions",
+      "Infrastructure as Code (Terraform) & cloud monitoring"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Dockerized Web App with CI/CD",
+        "description": "Containerize a Python/Node app and automate tests & builds with GitHub Actions.",
+        "skills_practiced": ["Docker & Containers", "CI/CD Pipelines (GitHub Actions)"]
+      },
+      {
+        "title": "Infrastructure as Code Sandbox",
+        "description": "Define a reproducible cloud network and compute setup using Terraform.",
+        "skills_practiced": ["Infrastructure as Code (Terraform)", "Cloud Platforms (AWS / Azure / GCP)"]
+      },
+      {
+        "title": "Service Health & Log Monitor",
+        "description": "Build a lightweight health-check script with structured alerting.",
+        "skills_practiced": ["Python / Bash Scripting", "Monitoring & Logging"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "AWS Skill Builder / Cloud Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "type": "Free",
+        "source": "AWS"
+      },
+      {
+        "title": "Docker Official Getting Started Guide",
+        "url": "https://docs.docker.com/get-started/",
+        "type": "Free",
+        "source": "Docker"
+      },
+      {
+        "title": "Microsoft Learn: Azure Fundamentals",
+        "url": "https://learn.microsoft.com/en-us/training/azure/",
+        "type": "Free",
+        "source": "Microsoft Learn"
+      }
+    ]
+  },
+  "UI/UX Designer": {
+    "title": "UI/UX Designer",
+    "description": "Researches user needs and designs intuitive, accessible, visually cohesive digital product interfaces and prototypes.",
+    "required_technical_skills": [
+      "User Research & Personas",
+      "Wireframing & User Flows",
+      "Prototyping (Figma)",
+      "Visual Hierarchy & Typography",
+      "Design Systems & Components",
+      "Usability Testing",
+      "Accessibility (WCAG Contrast & Navigation)"
+    ],
+    "required_soft_skills": [
+      "Empathy for Users",
+      "Visual & Design Critique",
+      "Storytelling & Presentation",
+      "Collaboration with Developers"
+    ],
+    "beginner_learning_sequence": [
+      "Design principles (layout, typography, color, contrast)",
+      "User research, user journeys, and wireframing",
+      "Figma components, auto-layout, and interactive prototyping",
+      "Usability testing and iterating on feedback",
+      "Building 2-3 complete UX case studies for portfolio"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "University Course Registration Redesign",
+        "description": "Conduct student interviews, map pain points, and prototype an improved registration flow in Figma.",
+        "skills_practiced": ["User Research & Personas", "Prototyping (Figma)", "Usability Testing"]
+      },
+      {
+        "title": "Accessible Mobile Study App UI Kit",
+        "description": "Create a reusable component library with WCAG-checked color contrast.",
+        "skills_practiced": ["Design Systems & Components", "Accessibility (WCAG Contrast & Navigation)"]
+      },
+      {
+        "title": "E-Commerce Checkout Flow Case Study",
+        "description": "Wireframe and test a streamlined checkout experience with before/after rationale.",
+        "skills_practiced": ["Wireframing & User Flows", "Visual Hierarchy & Typography"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "Figma Resource Library & Learn Design",
+        "url": "https://www.figma.com/resource-library/",
+        "type": "Free",
+        "source": "Figma"
+      },
+      {
+        "title": "Material Design 3 Guidelines",
+        "url": "https://m3.material.io/",
+        "type": "Free",
+        "source": "Google Design"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative (WAI)",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+        "type": "Free",
+        "source": "W3C"
+      }
+    ]
+  },
+  "Machine Learning Engineer": {
+    "title": "Machine Learning Engineer",
+    "description": "Designs, trains, optimizes, and productionizes scalable machine learning pipelines, feature stores, and model serving APIs.",
+    "required_technical_skills": [
+      "Python",
+      "Data Structures & Algorithms",
+      "Linear Algebra",
+      "Probability and Statistics",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Feature Engineering",
+      "Model Evaluation",
+      "PyTorch",
+      "FastAPI",
+      "Docker & Containers",
+      "CI/CD & Experiment Tracking",
+      "SQL and Database Basics",
+      "Git and Version Control"
+    ],
+    "required_soft_skills": [
+      "Experimental Rigor",
+      "Systems Thinking",
+      "Cross-Team Collaboration",
+      "Clear Technical Documentation"
+    ],
+    "beginner_learning_sequence": [
+      "Python, Git, and Data Structures",
+      "Math fundamentals, NumPy, and Pandas",
+      "Classical ML, feature engineering, and evaluation",
+      "Deep Learning with PyTorch",
+      "Model serving with FastAPI, Docker, and experiment tracking"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "End-to-End Tabular ML Pipeline & API",
+        "description": "Train, tune, and serve a Scikit-learn model behind a tested FastAPI endpoint.",
+        "skills_practiced": ["Scikit-learn", "FastAPI", "Testing and Debugging"]
+      },
+      {
+        "title": "Containerized PyTorch Inference Service",
+        "description": "Package a PyTorch classifier in Docker with automated input validation and logging.",
+        "skills_practiced": ["PyTorch", "Docker & Containers", "Git and Version Control"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "Scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "type": "Free",
+        "source": "Scikit-learn"
+      },
+      {
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/",
+        "type": "Free",
+        "source": "PyTorch"
+      },
+      {
+        "title": "FastAPI Official Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "type": "Free",
+        "source": "FastAPI"
+      },
+      {
+        "title": "Docker Getting Started Guide",
+        "url": "https://docs.docker.com/get-started/",
+        "type": "Free",
+        "source": "Docker"
+      }
+    ]
+  },
+  "Full Stack Developer": {
+    "title": "Full Stack Developer",
+    "description": "Builds complete web applications spanning responsive frontends, backend REST APIs, databases, authentication, and deployment.",
+    "required_technical_skills": [
+      "HTML5 & Semantic Markup",
+      "CSS3 & Responsive Design",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "React / Next.js",
+      "Python (FastAPI) or Node.js",
+      "REST APIs",
+      "SQL & Relational Databases",
+      "Authentication & Security Basics",
+      "Testing and Debugging",
+      "Git and Version Control",
+      "Application Deployment"
+    ],
+    "required_soft_skills": [
+      "Product-Minded Problem Solving",
+      "Communication Across Frontend & Backend",
+      "Code Review & Documentation",
+      "Time & Scope Management"
+    ],
+    "beginner_learning_sequence": [
+      "HTML5, CSS3, and responsive layouts",
+      "JavaScript (ES6+), DOM, and Git workflows",
+      "React / Next.js components and state management",
+      "Backend REST APIs (FastAPI or Node.js) and SQL databases",
+      "Authentication, testing, and full-stack deployment"
+    ],
+    "suggested_practical_projects": [
+      {
+        "title": "Full-Stack Student Study & Task Tracker",
+        "description": "Build a React/Next.js frontend connected to a REST API and SQL database with auth.",
+        "skills_practiced": ["React / Next.js", "REST APIs", "SQL & Relational Databases"]
+      },
+      {
+        "title": "AI-Powered Full-Stack Chat & Notes App",
+        "description": "Combine a Next.js UI with a Python FastAPI backend integrating an LLM API.",
+        "skills_practiced": ["React / Next.js", "Python (FastAPI) or Node.js", "Application Deployment"]
+      }
+    ],
+    "verified_learning_resources": [
+      {
+        "title": "MDN Web Docs (Learn Web Development)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn",
+        "type": "Free",
+        "source": "Mozilla MDN"
+      },
+      {
+        "title": "React Official Documentation",
+        "url": "https://react.dev/learn",
+        "type": "Free",
+        "source": "React"
+      },
+      {
+        "title": "FastAPI Official Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "type": "Free",
+        "source": "FastAPI"
+      },
+      {
+        "title": "freeCodeCamp Full Stack Curriculum",
+        "url": "https://www.freecodecamp.org/learn/",
+        "type": "Free",
+        "source": "freeCodeCamp"
+      }
+    ]
+  }
+}
