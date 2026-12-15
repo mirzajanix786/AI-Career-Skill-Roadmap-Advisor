@@ -106,12 +106,22 @@ EXAMPLE_PROFILES: Dict[str, Dict[str, Any]] = {
 }
 
 
+def navigate_to(page_name: str) -> None:
+    """Update active navigation target (top_nav_pills syncs at top of next rerun)."""
+    st.session_state.active_nav = page_name
+
+
+def on_top_nav_change() -> None:
+    st.session_state.active_nav = st.session_state.top_nav_pills
+
+
 def init_session_state() -> None:
     """Initialize Streamlit session state with clean empty defaults."""
     defaults: Dict[str, Any] = {
         "workflow_result": None,
         "connection_status": None,
         "active_nav": "Student Profile",
+        "top_nav_pills": "Student Profile",
         "student_name": "",
         "education_level": EDUCATION_LEVELS[1],
         "field_of_study": "",
@@ -127,12 +137,14 @@ def init_session_state() -> None:
     for k, v in defaults.items():
         if k not in st.session_state:
             st.session_state[k] = v
+    # Always sync top_nav_pills before widgets are instantiated
+    st.session_state.top_nav_pills = st.session_state.active_nav
 
 
 def reset_profile_state() -> None:
     """Reset form fields and workflow results."""
     st.session_state.workflow_result = None
-    st.session_state.active_nav = "Student Profile"
+    navigate_to("Student Profile")
     st.session_state.student_name = ""
     st.session_state.education_level = EDUCATION_LEVELS[1]
     st.session_state.field_of_study = ""
@@ -196,7 +208,7 @@ with st.sidebar:
             type="primary" if is_active else "tertiary",
             width="stretch",
         ):
-            st.session_state.active_nav = page_name
+            navigate_to(page_name)
             st.rerun()
 
     st.divider()
@@ -265,17 +277,14 @@ result: CareerWorkflowResult | None = st.session_state.workflow_result
 render_header(active_provider, gemini_model_name, result)
 
 # Compact top pill navigation (synced with sidebar for mobile/tablet & quick switching)
-top_nav = st.segmented_control(
+st.segmented_control(
     "Navigation",
     NAV_PAGES,
-    default=st.session_state.active_nav,
     required=True,
     label_visibility="collapsed",
     key="top_nav_pills",
+    on_change=on_top_nav_change,
 )
-if top_nav != st.session_state.active_nav:
-    st.session_state.active_nav = top_nav
-    st.rerun()
 
 cards_placeholder = st.empty()
 progress_placeholder = st.empty()
@@ -417,7 +426,7 @@ if active_page == "Student Profile":
                 if mismatches:
                     raise ValueError("Generated result mismatch: " + "; ".join(mismatches))
                 st.session_state.workflow_result = new_result
-                st.session_state.active_nav = "Student Dashboard"
+                navigate_to("Student Dashboard")
                 progress_placeholder.empty()
                 st.rerun()
             except LLMError as exc:
